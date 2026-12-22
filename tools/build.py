@@ -51,13 +51,13 @@ with P() as p:
           acacia(-160,700,1.1)+acacia(345,690,.75)+acacia(960,690,1.15)+acacia(-380,660,.7)+acacia(1180,650,.6)+g.evaluate("()=>{"+F+"return `<g stroke='#6f8f35' stroke-width='6' stroke-linecap='round'>`+rep(20,i=>`<path d='M${318+i*6} ${1062-i%3*8}q${i%2?6:-6}-30 ${i%2?12:-10}-${50+i%4*10}'/>`)+'</g>'}"),
           g.evaluate("()=>{"+F+"return `<g fill='#fff1da'>${rep(4,i=>`<rect x='${476+i*78}' y='410' width='24' height='234'/><rect x='${468+i*78}' y='400' width='40' height='14'/>`)}<rect x='448' y='640' width='312' height='16'/><path d='M452 402L604 336 756 402Z'/></g><g>${rep(5,i=>`<rect x='${-340+i*34}' y='${770-i*32}' width='${330-i*68}' height='33' fill='${i%2?'#b98d63':'#cda377'}'/>`)}<rect x='-200' y='638' width='50' height='165' fill='#8c6644'/></g><path d='M392 960Q372 900 392 876 420 890 420 960 560 1020 740 960q0-60 30-84 18 30-4 100-30 100-190 100T392 960Z' fill='#8a5230'/>${rep(5,i=>`<circle cx='${466+i*56}' cy='${1032+(i===2?8:i%4?6:0)}' r='21' fill='${i%2?'#e8432e':'#ffd23f'}'/><circle cx='${466+i*56}' cy='${1032+(i===2?8:i%4?6:0)}' r='7' fill='#d9dfea'/>`)}`}")]
         for l,n in enumerate(['world','geo','ani','his']):
-            S=1.25;top=-1400 if l==0 else -2060;bot=1330 if l==0 else 1130
+            S=1.1;top=-2640 if l==0 else -3300;bot=1330 if l==0 else 1130
             import os
             if not os.path.exists(f'art/p{l}.ppm'):subprocess.run(['art/scene',str(l),f'art/p{l}.ppm',str(S)],check=True)
             a=cv2.imread(f'art/p{l}.ppm')
             y0=300 if l!=0 else 1000;h=min(1100,int((bot-y0)*S));g.set_viewport_size({'width':2250,'height':1400})
-            d=shot(deco[l],f'-500 {y0} 1800 {h/S}',2250,h);k=d[...,3:]/255.;yy=int((y0-top)*S);a[yy:yy+h]=(a[yy:yy+h]*(1-k)+d[...,:3]*k).astype(np.uint8)[:a[yy:yy+h].shape[0]]
-            webp(a,f'{OUT}bg-{n}.webp',80);t=a[:6].reshape(-1,3).mean(0);print(n,'#%02x%02x%02x'%(int(t[2]),int(t[1]),int(t[0])),a.shape)
+            d=shot(deco[l],f'-500 {y0} 1800 {h/S}',1980,h);k=d[...,3:]/255.;yy=int((y0-top)*S);a[yy:yy+h]=(a[yy:yy+h]*(1-k)+d[...,:3]*k).astype(np.uint8)[:a[yy:yy+h].shape[0]]
+            webp(a,f'{OUT}bg-{n}.webp',78);t=a[:6].reshape(-1,3).mean(0);print(n,'#%02x%02x%02x'%(int(t[2]),int(t[1]),int(t[0])),a.shape)
             for q in(0,1):
                 subprocess.run(['art/isle',str(l),str(q),'art/i.raw','640','560'],check=True);webp(np.fromfile('art/i.raw',np.uint8).reshape(560,640,4),f'{OUT}isle-{n}-{q}.webp',84)
     b.close()

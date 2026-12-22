@@ -1,8 +1,10 @@
 # World of wonders
 
-An illustrated curiosity app for children of about nine. It has four lands (World, Geography, Animals and History) with 20 wonders each.
+An illustrated curiosity app for children of about nine. It has four lands (World, Geography, Animals and History) with 30 wonders each.
 
 Every wonder has a question to guess, an experiment or game, extra reading, four "But why...?" questions, a quick quiz, a big open question and a real-life mission. Discoveries are kept in an Explorer's notebook, which can switch to a picture map.
+
+A "Read to me" button reads any card aloud with the voices built into the device.
 
 ## Run it
 

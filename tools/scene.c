@@ -39,8 +39,8 @@ static V sky(float x,float y){ // unit coords
 static V SUNP; // sun disc centre (x,y) and radius
 static V stars(float x,float y,V c){float top=L?-2060:-1400,k=ss(L?-900:60,top+300,y);if(k<=0)return c;
  float n=fbm(x*.0022f+5,y*.0022f+L*3,7),m=fbm(x*.004f+n*2,y*.004f+9,6);V a=L==0?hex(0x3a6fe0):L==1?hex(0x2aa7c9):hex(0xd2557a),b=L==0?hex(0xe05a9c):L==1?hex(0x4fe0a8):hex(0xffa35c);
- float band=expf(-powf((x-400+(y+900)*.45f)/420,2));c=add(c,mul(a,k*.55f*band*ss(.42f,.8f,n)));c=add(c,mul(b,k*.5f*band*ss(.5f,.85f,m)*n));c=mul(c,1-.35f*k*band*ss(.55f,.7f,fbm(x*.006f+30,y*.006f,5)));
- if(L==1){for(int q=0;q<3;q++){float w=(y+1560+q*150)+90*sinf(x*.0045f+q*1.7f)+150*(fbm(x*.004f+q*9,2.2f,4)-.5f);float up=w<0?expf(w/170.f):expf(-w/16.f);float ray=.45f+.8f*fbm(x*.045f+q*4,y*.0012f,4);V g=mix(hex(0x3dffb0),hex(0x4aa8ff),cl(-w/260));c=add(c,mul(g,k*.55f*up*ray*ss(-500,100,x)*ss(1500,900,x)));}}
+ float band=expf(-powf((x-400+420*sinf((y+900)*.0017f))/420,2));c=add(c,mul(a,k*.55f*band*ss(.42f,.8f,n)));c=add(c,mul(b,k*.5f*band*ss(.5f,.85f,m)*n));c=mul(c,1-.35f*k*band*ss(.55f,.7f,fbm(x*.006f+30,y*.006f,5)));
+ if(L==1){for(int q=0;q<6;q++){float w=(y+1560+q*150+(q>2?750:0))+90*sinf(x*.0045f+q*1.7f)+150*(fbm(x*.004f+q*9,2.2f,4)-.5f);float up=w<0?expf(w/170.f):expf(-w/16.f);float ray=.45f+.8f*fbm(x*.045f+q*4,y*.0012f,4);V g=mix(hex(0x3dffb0),hex(0x4aa8ff),cl(-w/260));c=add(c,mul(g,k*.55f*up*ray*ss(-500,100,x)*ss(1500,900,x)));}}
  for(int s=0;s<3;s++){float g=(float[]){13,34,90}[s];int i=floorf(x/g),j=floorf(y/g);float r=hash(i+s*31,j+s*7);if(r>(float[]){.72f,.74f,.8f}[s]){float px=(i+.2f+.6f*hash(j,i+s))*g,py=(j+.2f+.6f*hash(j+7,i+s*3))*g,d=hypotf(x-px,y-py),rr=(float[]){.55f,.95f,1.5f}[s];float br=expf(-d*d/(rr*rr))+(s==2?.25f*expf(-d/6)+.5f*expf(-fabsf(x-px)*.9f-fabsf(y-py)*.09f)+.5f*expf(-fabsf(y-py)*.9f-fabsf(x-px)*.09f):0);c=add(c,mul(mix(hex(0xcfe0ff),hex(0xffe9c8),hash(i,j+3)),k*br*(.5f+r*.6f)));}}
  return c;}
 typedef struct{float x,y,w,s;}Cl;
@@ -81,7 +81,7 @@ static V deep(float x,float y,float ys,float bot){float k=(y-ys)/(bot-ys);V c=mi
  for(int s=0;s<2;s++){float g=(float[]){46,90}[s];int i=floorf(x/g),j=floorf(y/g);float rr=hash(i+3,j+s*9);if(rr>.86f){float px=(i+.3f+.4f*hash(j,i))*g,py=(j+.3f+.4f*hash(j+7,i))*g,d=hypotf(x-px,y-py),R1=(2.2f+3*hash(i,j))*(s+1);float ring=expf(-powf((d-R1)/.9f,2))*.55f+(d<R1?.10f:0)+.8f*expf(-powf(hypotf(x-px+R1*.4f,y-py+R1*.4f)/(R1*.22f),2));c=add(c,mul(hex(0xd8fffb),ring*.7f));}}
  return c;}
 int main(int ac,char**av){L=atoi(av[1]);srand(7);for(int i=0;i<256;i++)for(int j=0;j<256;j++)R[i][j]=rand()/(float)RAND_MAX;
- float top=L?-2060:-1400,bot=L?1130:1330,P=ac>3?atof(av[3]):1.25f;int w=1800*P,h=(bot-top)*P;H=(float[]){575,560,545,505}[L];YS=(float[]){905,690,985,865}[L];CUT=L<2;float yc=(float[]){942,722,9999,9999}[L];
+ float top=L?-3300:-2640,bot=L?1130:1330,P=ac>3?atof(av[3]):1.25f;int w=1800*P,h=(bot-top)*P;H=(float[]){575,560,545,505}[L];YS=(float[]){905,690,985,865}[L];CUT=L<2;float yc=(float[]){942,722,9999,9999}[L];
  sun=nrm((V[]){{-.62f,.5f,-.25f},{-.72f,.40f,-.34f},{-.62f,.42f,.42f},{-.75f,.36f,.25f}}[L]);sunc=(V[]){{1.08f,1.f,.84f},{1.1f,1.02f,.88f},{1.25f,.82f,.42f},{1.2f,.84f,.6f}}[L];amb=(V[]){{.55f,.72f,.95f},{.42f,.62f,.95f},{.95f,.66f,.55f},{.72f,.56f,.68f}}[L];haze=(V[]){hex(0xbfe4f0),hex(0x9fd0ee),hex(0xffcf80),hex(0xf6b890)}[L];
  SUNP=(V[]){{0,0,0},{0,0,0},{400,372,74},{0,0,0}}[L];
  unsigned char*o=malloc(w*(size_t)h*3);
