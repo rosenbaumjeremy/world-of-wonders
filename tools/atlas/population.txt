@@ -1,0 +1,233 @@
+India|1,429,404,000
+China|1,404,890,000
+United States|341,784,857
+Indonesia|288,315,089
+Pakistan|241,499,431
+Nigeria|223,800,000
+Brazil|214,211,951
+Bangladesh|169,828,911
+Russia|146,028,325
+Mexico|131,231,919
+Japan|122,650,000
+Democratic Republic of the Congo|116,452,162
+Philippines|114,849,400
+Ethiopia|111,652,998
+Egypt|108,613,296
+Vietnam|102,300,000
+Iran|87,134,000
+Turkey|86,092,168
+Germany|83,298,787
+Thailand|70,250,751
+Tanzania|70,038,850
+United Kingdom|69,487,000
+France|69,081,996
+South Africa|63,522,380
+Italy|58,943,673
+Kenya|54,227,015
+Colombia|53,399,171
+Sudan|53,282,719
+Myanmar|51,375,327
+South Korea|51,088,284
+Spain|49,801,559
+Algeria|47,400,000
+Argentina|46,466,688
+Iraq|46,118,793
+Uganda|45,905,417
+Afghanistan|43,844,000
+Canada|41,798,407
+Uzbekistan|39,047,321
+Angola|38,778,554
+Morocco|37,254,695
+Poland|37,232,000
+Saudi Arabia|35,300,280
+Mozambique|34,958,973
+Malaysia|34,389,400
+Ghana|34,378,768
+Peru|34,157,732
+Ivory Coast|33,293,101
+Yemen|32,684,503
+Madagascar|32,658,977
+Nepal|30,034,040
+Cameroon|29,442,327
+Ukraine|28,700,000
+Venezuela|28,633,711
+Australia|27,921,150
+Niger|27,522,750
+Syria|26,472,497
+North Korea|25,950,000
+Burkina Faso|24,736,828
+Mali|23,929,000
+Taiwan|23,224,721
+Zambia|23,003,214
+Sri Lanka|21,778,000
+Malawi|21,201,635
+Kazakhstan|20,618,796
+Somalia|20,305,907
+Chile|20,150,948
+Chad|20,031,602
+Senegal|19,575,061
+Romania|19,041,322
+Guatemala|18,312,373
+Ecuador|18,243,816
+Netherlands|18,171,612
+Cambodia|17,816,143
+Guinea|17,521,167
+Zimbabwe|16,175,966
+South Sudan|15,786,898
+Rwanda|14,418,145
+Benin|13,551,992
+Burundi|12,332,788
+Tunisia|11,992,843
+Belgium|11,942,772
+Jordan|11,937,000
+Haiti|11,867,032
+Portugal|11,424,031
+Bolivia|11,365,333
+United Arab Emirates|11,294,243
+Czech Republic|10,903,655
+Dominican Republic|10,771,504
+Tajikistan|10,721,000
+Sweden|10,621,103
+Greece|10,372,335
+Israel|10,305,000
+Azerbaijan|10,273,450
+Honduras|10,186,738
+Papua New Guinea|10,185,363
+Hungary|9,488,428
+Cuba|9,434,593
+Sierra Leone|9,270,700
+Austria|9,217,573
+Switzerland|9,154,896
+Belarus|9,056,080
+Togo|8,095,498
+Laos|7,745,000
+Libya|7,539,852
+Hong Kong|7,518,300
+Kyrgyzstan|7,404,300
+Turkmenistan|7,057,841
+Nicaragua|6,874,748
+Serbia|6,532,019
+Central African Republic|6,470,307
+Bulgaria|6,423,207
+Singapore|6,208,500
+Republic of the Congo|6,142,180
+Paraguay|6,109,644
+Denmark|6,038,638
+El Salvador|6,029,976
+Lebanon|5,895,466
+Finland|5,659,324
+Norway|5,636,904
+Palestine|5,557,096
+Ireland|5,525,600
+Slovakia|5,403,009
+Oman|5,398,645
+New Zealand|5,357,300
+Liberia|5,248,621
+Costa Rica|5,217,296
+Mauritania|4,927,532
+Kuwait|4,881,254
+Panama|4,064,780
+Georgia|3,941,100
+Croatia|3,874,993
+Eritrea|3,682,669
+Mongolia|3,591,120
+Uruguay|3,480,601
+Bosnia and Herzegovina|3,412,000
+Qatar|3,370,611
+Puerto Rico|3,184,835
+Armenia|3,103,900
+Namibia|3,022,401
+Lithuania|2,887,761
+Jamaica|2,774,538
+Botswana|2,515,633
+Gabon|2,469,296
+Gambia|2,422,712
+Moldova|2,365,600
+Albania|2,335,930
+Slovenia|2,136,385
+Lesotho|2,116,427
+Guinea-Bissau|1,890,252
+Latvia|1,832,100
+North Macedonia|1,819,074
+Equatorial Guinea|1,668,768
+Bahrain|1,603,260
+Kosovo|1,582,322
+Timor-Leste|1,409,452
+Trinidad and Tobago|1,367,764
+Estonia|1,360,745
+Mauritius|1,240,316
+Eswatini|1,235,549
+Djibouti|1,066,809
+Cyprus|983,000
+Guyana|956,044
+Comoros|944,388
+Fiji|902,623
+Bhutan|790,718
+Solomon Islands|750,325
+Luxembourg|690,959
+Macau|686,500
+Montenegro|622,902
+Suriname|616,500
+Western Sahara|610,813
+Malta|588,254
+Maldives|515,132
+Cape Verde|491,233
+Brunei|458,600
+Belize|418,982
+Bahamas|398,165
+Iceland|396,500
+Vanuatu|321,409
+French Polynesia|279,500
+New Caledonia|264,596
+Barbados|261,692
+São Tomé and Príncipe|209,607
+Samoa|205,557
+Saint Lucia|184,100
+Curaçao|158,006
+Guam|153,836
+Seychelles|123,565
+Kiribati|120,740
+Aruba|110,625
+Saint Vincent and the Grenadines|109,296
+Grenada|109,021
+Jersey|104,540
+Antigua and Barbuda|103,603
+Tonga|100,179
+Andorra|90,105
+Cayman Islands|88,833
+U.S. Virgin Islands|87,146
+Isle of Man|84,975
+Micronesia|75,817
+Dominica|65,431
+Guernsey|64,781
+Bermuda|64,055
+Greenland|56,945
+Faroe Islands|55,726
+Turks and Caicos Islands|52,299
+Saint Kitts and Nevis|51,320
+American Samoa|49,710
+Northern Mariana Islands|47,329
+Marshall Islands|42,418
+Sint Maarten|41,349
+Liechtenstein|41,228
+British Virgin Islands|39,471
+Monaco|38,857
+Gibraltar|38,196
+San Marino|34,167
+Saint Martin|31,496
+Palau|16,733
+Anguilla|16,010
+Cook Islands|15,040
+Nauru|11,680
+Wallis and Futuna|11,620
+Tuvalu|10,643
+Saint Barthélemy|10,562
+Saint Pierre and Miquelon|5,819
+Saint Helena, Ascension and Tristan da Cunha|5,651
+Montserrat|4,386
+Falkland Islands|3,662
+Tokelau|2,608
+Norfolk Island|2,188
+Niue|1,681
+Vatican City|882
+Pitcairn Islands|35

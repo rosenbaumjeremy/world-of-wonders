@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>World of wonders</title>
-<meta name="claude:search" content="An illustrated curiosity app for children of about nine, with four lands: world, geography, animals and history. Tap one of 120 places, guess the answer to a surprising question, then play with a small experiment, read more, open four follow-up questions and take a quick quiz. Any card can be read aloud. An explorer’s notebook keeps facts, real-life missions and your own questions, and can switch to a painted picture map or be erased. Also a science quiz, fun facts game or educational map.">
+<meta name="claude:search" content="An illustrated curiosity app for children of about nine, with four lands of 120 surprising questions about the world, geography, animals and history, each with an experiment, follow-ups and a quiz. A zoomable relief world map covers every country, the 50 US states, mountains, lakes, seas and rivers, with flags, leaders, size comparisons and map games. Cards can be read aloud, and a notebook keeps discoveries. Also a kids’ atlas, geography quiz or science facts app.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -25,13 +25,13 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
 
 <style>
 [hidden]{display:none!important}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:640px;margin:16px auto 0}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:760px;margin:16px auto 0}
 .tabs button{background:#ffffff24;color:#fff;box-shadow:none;padding:8px 6px;line-height:1.2}
 .tabs [aria-pressed=true]{background:#fff;color:var(--ink)}
 .sw{display:inline-flex;margin-top:16px;background:#0003;border-radius:18px;padding:4px}
 .sw button{background:none;color:#fff;box-shadow:none;border-radius:14px}
 .sw [aria-pressed=true]{background:#fff;color:var(--ink)}
-@media(max-width:560px){.tabs{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tabs{grid-template-columns:1fr 1fr}.tabs button:last-child{grid-column:span 2}}
 header{background:var(--space);padding:26px 16px 18px;text-align:center}
 h1{font-size:clamp(36px,8vw,60px)}
 .go{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:14px}
@@ -101,6 +101,41 @@ h2{font-size:clamp(30px,5vw,42px)}
 #qs button{min-height:44px;padding:8px 12px;font-size:15px}
 #qs button+button{background:#ffffff26;color:#fff}
 </style>
+<style>
+#vatlas{background:linear-gradient(var(--space),#0a2a4c 40%);padding:8px 16px 64px;min-height:70vh}
+.awrap{max-width:1240px;margin:auto;display:grid;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{background:#ffffff24;color:#fff;box-shadow:none;border-radius:99px;min-height:46px;padding:9px 18px}
+.chips [aria-pressed=true]{background:var(--sun);color:var(--ink)}
+#ahow{text-align:center;color:#d6ebff;max-width:62ch;margin:0 auto}
+.agrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:16px}
+.amap{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 12px 34px #0007,0 0 0 3px #ffffff30;height:min(74vh,700px);min-height:440px;background:#0c3157}
+#acan{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-6px;-webkit-user-select:none;user-select:none}
+#acan:active{cursor:grabbing}
+.azoom{position:absolute;right:12px;bottom:12px;display:grid;gap:8px}.azoom button{width:50px;height:50px;padding:0;display:grid;place-items:center;font-size:28px;line-height:1;background:#fffdf6;border-radius:14px;box-shadow:0 3px 10px #0006}
+#atip{position:absolute;left:12px;top:12px;background:#0b1636d9;color:#fff;border-radius:99px;padding:7px 15px;pointer-events:none;max-width:calc(100% - 24px)}#atip:empty{display:none}
+#apanel{background:var(--paper);color:var(--ink);border-radius:24px;padding:20px;height:min(74vh,700px);min-height:440px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px;outline:0;box-shadow:0 12px 34px #0005}
+#apanel>*{flex:none}#apanel h2{font-size:clamp(26px,3vw,34px);overflow-wrap:anywhere}#apanel h3{font-size:22px;margin-bottom:6px}#apanel p{font-weight:600}
+.ahead{display:flex;gap:14px;align-items:flex-start}.ahead>div{flex:1;display:grid;gap:8px;justify-items:start}
+#apanel .ax{background:#e6eef8;box-shadow:none;width:46px;min-height:46px;padding:0;border-radius:50%;flex:none}
+#aread{display:flex;gap:8px;align-items:center;min-height:44px;padding:8px 14px;box-shadow:none;font-size:16px}#aread svg{width:22px;height:22px}#amsg:empty{display:none}
+.flag{display:block;flex:none;border-radius:8px;box-shadow:0 0 0 1px #12233f30,0 5px 12px #0b2a4a40;max-width:100%}
+#apanel dl{display:grid;gap:0;margin:0}#apanel dl>div{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:10px;padding:9px 0;border-top:2px solid #12233f14}
+dt{color:#4a5d7c;font-weight:800;font-size:15px;padding-top:1px}dd{margin:0;font-weight:800;overflow-wrap:break-word}.gap{font-size:0}dd small{display:block;font-size:14px;color:#4a5d7c;font-weight:700}
+#apanel .fine{font-size:14.5px;color:#4a5d7c}
+#aside{display:block;width:100%;height:190px;background:#eaf5fb;border-radius:16px;margin-bottom:8px}
+.ahome{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-weight:800}.ahome select{font:800 16px Nunito,sans-serif;min-height:46px;border-radius:12px;border:2px solid #12233f30;background:#fff;color:var(--ink);padding:0 10px;max-width:100%}
+.hops{display:flex;flex-wrap:wrap;gap:8px}.hop{background:#dff3fb;box-shadow:none;min-height:44px;padding:8px 14px;font-size:16px;text-align:left}.was{background:#c9efc9}
+.abar{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-weight:800}.abar>i{grid-column:1/-1;height:12px;border-radius:9px;background:#12233f17;overflow:hidden}.abar>i>i{display:block;height:100%;border-radius:9px;background:#5bc46a;transition:width .5s}
+.atools{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}.afind{flex:1 1 280px}.afind input{width:100%;font:700 17px Nunito,sans-serif;min-height:52px;border:0;border-radius:16px;padding:0 16px;background:#fff;color:var(--ink)}
+#ares{display:grid;gap:6px;margin-top:6px}#ares:empty{display:none}#ares button{background:#fffdf6;text-align:left;box-shadow:none;display:flex;justify-content:space-between;gap:10px}#ares small{color:#4a5d7c;font-weight:700;text-align:right}
+.aplay{background:#0b1636b8;border-radius:22px;padding:16px;display:grid;gap:10px}.aplay h3{font-size:24px}
+.alist{background:#fffdf6;color:var(--ink)}.alist summary{font:400 20px/1.3 "Lilita One",Nunito,sans-serif}#alist{padding:0 16px 18px}#alist h3{margin:16px 0 8px;font-size:20px}#alist p{padding:14px 0 0;font-weight:600}
+#apanel .opts .yes{background:#1f7d54;color:#fff}#apanel .opts .nope{opacity:.5}
+#apanel .now{background:#ffe88a;border-radius:10px;box-shadow:0 0 0 6px #ffe88a}
+@media(max-width:899px){.agrid{grid-template-columns:minmax(0,1fr)}.amap{height:54vh;min-height:330px}#apanel{height:auto;min-height:0;padding:18px 16px}}
+</style>
+<section id="vatlas" aria-label="World map" hidden><p style="text-align:center;padding:60px 0" role="status">Unfolding the map…</p></section>
 <section class="deep" id="vbook"><div>
   <h2>Explorer’s notebook</h2><p>Tap a place to guess its secret. Everything you uncover is kept here.</p>
   <ul id="book"></ul>
@@ -233,13 +268,19 @@ const img=(id,on)=>`img/${id}-${on?1:0}.webp`;
 const L=()=>LANDS.find(l=>l.id===st.land)||LANDS[0],undone=l=>l.order.find(i=>st.done[i]===undefined),mine=l=>W.filter(w=>w.l===l.id);
 const nextId=()=>undone(L()),label=()=>nextId()?'Next wonder':LANDS.some(undone)?'Go to the next land':'Surprise me';
 let shown='';
+let atlas=null;
+const loadAtlas=()=>{if(atlas)return atlas.open&&atlas.open();atlas={};const add=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.append(s)});
+ Promise.all([add('atlas-data.js'),add('atlas.js')]).then(()=>{atlas=window.Atlas({st,save,calm,hush,EAR,canRead:!!TTS,spokenState:face,say:(els,start)=>{if(!start)return say(els);if(talking)hush();else if(at&&at<line.length)talk();else start()}});window.atlasTest=atlas}).catch(e=>{console.error(e);atlas=null;$('#vatlas').innerHTML='<p style="text-align:center;padding:60px 16px" role="status">The map didn’t load. Check the internet and tap World map again.</p>'})};
+const tabs=on=>$('#lands').innerHTML=[...LANDS,{id:'map',name:'World map'}].map(x=>`<button data-l="${x.id}" aria-pressed="${x.id===on}">${x.name}</button>`).join('');
 function draw(){
+ const globe_=st.land==='map';$('#vatlas').hidden=!globe_;$('.go').hidden=$('.sw').hidden=globe_;
+ if(globe_){tabs('map');$('#vmap').hidden=$('#vbook').hidden=true;document.documentElement.style.setProperty('--space','#103f6e');return loadAtlas()}
  const l=L(),ws=mine(l),nx=nextId(),got=x=>mine(x).filter(w=>st.done[w.id]!==undefined).length,n=got(l);
  document.documentElement.style.setProperty('--space',l.c);
  document.documentElement.style.setProperty('--sky',`url(img/bg-${l.id}.webp)`);if(shown!==l.id){$('#map').style.aspectRatio=`800/${l.h}`;shown=l.id}
  $('#vmap').hidden=st.view!=='map';$('#vbook').hidden=st.view==='map';
  document.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));
- $('#lands').innerHTML=LANDS.map(x=>`<button data-l="${x.id}" aria-pressed="${x===l}">${x.name}</button>`).join('');
+ tabs(l.id);
  const X_=v=>(v/8).toFixed(3)+'%',Y_=v=>((v-l.t)/l.h*100).toFixed(3)+'%';
  if(st.view==='map')$('#spots').innerHTML=[...ws].sort((a,b)=>a.y-b.y).map((w,i)=>{const d=st.done[w.id]!==undefined,z=w.s,k=w.id==='giraffe';
   return `${w.isle?`<img class="isle" alt="" loading="lazy" src="img/isle-${l.id}-${i%2}.webp" style="left:${X_(w.x+100*z-166)};top:${Y_(w.y+192*z-54)};width:${X_(332)}">`:''}<button class="spot ${d?'on':''} ${w.id===nx?'next':''}" data-id="${w.id}" aria-label="${w.name}${d?', explored':''}" style="left:${X_(w.x)};top:${Y_(w.y)};width:${X_(200*z)}"><img alt="" loading="lazy" src="${img(w.id,d)}" style="animation-delay:-${i*.7}s"><i class="badge" style="${k?'left:36%;top:26%':''}">${d?'✓':'?'}</i><b>${w.name}</b></button>`}).join('');
@@ -761,13 +802,13 @@ const voice=()=>{const good=/samantha|ava|allison|karen|moira|serena|daniel|aria
 const spoken=t=>t.replace(/km\/h/g,'kilometres per hour').replace(/km²/g,'square kilometres').replace(/(\d) km\b/g,'$1 kilometres').replace(/(\d) cm\b/g,'$1 centimetres').replace(/(\d) mm\b/g,'$1 millimetres').replace(/(\d) kg\b/g,'$1 kilograms').replace(/(\d) m\b/g,'$1 metres').replace(/°C/g,'degrees Celsius').replace(/−(?=\d)/g,'minus ').replace(/ [−] /g,' minus ').replace(/ ÷ /g,' divided by ');
 const lines=els=>els.flatMap(el=>{const t=spoken(el.textContent.replace(/\s+/g,' ').trim());return t?(t.match(/.*?[.!?…]+["”’)]*(?=\s|$)|.+$/g)||[t]).map(x=>({el,t:x.trim()})).filter(x=>x.t):[]});
 const parts=root=>[...root.querySelectorAll('h2,h3,p,summary,.opts button,#toy .row button')].filter(e=>!e.closest('#toy .v')&&!e.matches('.zs:empty'));
-const mark=el=>{document.querySelectorAll('#body .now').forEach(x=>x!==el&&x.classList.remove('now'));if(el&&!el.classList.contains('now')){const d=el.closest('details');if(d)d.open=true;el.classList.add('now');el.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}};
-const face=()=>{$('#rgo').innerHTML=EAR+(talking?'Pause':at&&at<line.length?'Carry on':'Read to me');$('#rspd').setAttribute('aria-pressed',!!st.slow);$('#raut').setAttribute('aria-pressed',!!st.auto)};
+const mark=el=>{document.querySelectorAll('.now').forEach(x=>x!==el&&x.classList.remove('now'));if(el&&!el.classList.contains('now')){const d=el.closest('details');if(d)d.open=true;el.classList.add('now');el.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}};
+const face=()=>{$('#rgo').innerHTML=EAR+(talking?'Pause':at&&at<line.length?'Carry on':'Read to me');$('#rspd').setAttribute('aria-pressed',!!st.slow);$('#raut').setAttribute('aria-pressed',!!st.auto);const a=$('#aread');if(a)a.innerHTML=$('#rgo').innerHTML};
 const hush=forget=>{run_++;talking=false;if(TTS)TTS.cancel();if(forget){line=[];at=0;mark(null)}face()};
 function talk(){if(!TTS)return;const me=++run_;TTS.cancel();talking=true;$('#rmsg').textContent='';face();let heard=false;
  const next=()=>{if(me!==run_)return;while(at<line.length&&!line[at].el.isConnected)at++;if(at>=line.length)return hush(true);const {el,t}=line[at],u=utter=new SpeechSynthesisUtterance(t),v=voice();if(v)u.voice=v;u.lang=v?v.lang:'en-GB';u.rate=st.slow?.72:.93;
   u.onstart=()=>{if(me===run_){heard=true;mark(el)}};u.onend=()=>{if(me===run_){at++;next()}};u.onerror=e=>{if(me===run_)fail()};TTS.speak(u)};
- const fail=()=>{hush(true);$('#rmsg').textContent='The voice didn’t start here. Try opening the app in Safari or Chrome.'};
+ const fail=()=>{hush(true);[$('#rmsg'),$('#amsg')].forEach(x=>x&&(x.textContent='The voice didn’t start here. Try opening the app in Safari or Chrome.'))};
  setTimeout(()=>{if(me===run_&&!heard)fail()},5000);setTimeout(next,60)}
 const say=els=>{hush(true);line=lines(els);talk()};
 const fresh=()=>{if(!TTS)return;$('#reader').hidden=false;$('#rmsg').textContent='';const go=talking||st.auto;hush(true);
@@ -802,11 +843,11 @@ $('#spots').addEventListener('keydown',e=>{const s=e.target.closest('.spot');if(
 $('#qin').value=st.draft||'';$('#qin').oninput=e=>{st.draft=e.target.value;save()};
 $('#ask').onsubmit=e=>{e.preventDefault();const t=$('#qin').value.trim();if(!t)return;st.qs.unshift({t,ok:false});st.draft=$('#qin').value='';save();draw()};
 $('#book').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.id)};
-$('#lands').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.land=b.dataset.l;save();draw();$(`#lands [data-l=${st.land}]`).focus()};
+$('#lands').onclick=e=>{const b=e.target.closest('button');if(!b)return;hush(true);st.land=b.dataset.l;save();draw();$(`#lands [data-l=${st.land}]`).focus()};
 $('.sw').onclick=e=>{const b=e.target.closest('button');if(b){st.view=b.dataset.v;save();draw()}};
-const wipe=ask=>{$('#wipe').innerHTML=ask?`<h2 style="font-size:26px" tabindex="-1" id="wq">Erase and start fresh?</h2><p style="margin:0">All four lands go back to secrets, and finished missions are cleared. You can’t undo this.</p><div class="row"><button class="red" data-w="some">Erase, but keep my questions</button><button class="red" data-w="all">Erase everything</button><button data-w="no">Keep it all</button></div>`:'<button data-w="ask">Erase everything I learned</button>'};
+const wipe=ask=>{$('#wipe').innerHTML=ask?`<h2 style="font-size:26px" tabindex="-1" id="wq">Erase and start fresh?</h2><p style="margin:0">All four lands go back to secrets, finished missions are cleared, and the world map loses its colours. You can’t undo this.</p><div class="row"><button class="red" data-w="some">Erase, but keep my questions</button><button class="red" data-w="all">Erase everything</button><button data-w="no">Keep it all</button></div>`:'<button data-w="ask">Erase everything I learned</button>'};
 $('#wipe').onclick=e=>{const w=e.target.closest('button')?.dataset.w;if(!w)return;if(w==='ask'){wipe(1);$('#wq').focus();return}
- if(w!=='no'){st.done={};st.mis={};if(w==='all'){st.qs=[];st.draft=$('#qin').value=''}st.land='world';delete dlg.dataset.id;save();draw();scrollTo(0,0)}wipe(0)};
+ if(w!=='no'){st.done={};st.mis={};st.seen={};if(atlas&&atlas.reset)atlas.reset();if(w==='all'){st.qs=[];st.draft=$('#qin').value=''}st.land='world';delete dlg.dataset.id;save();draw();scrollTo(0,0)}wipe(0)};
 wipe(0);draw();
 }
 </script></body></html>
