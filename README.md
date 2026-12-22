@@ -14,4 +14,4 @@ Open `index.html` in a browser. There is nothing to install or build. Progress i
 - `img/`: rendered characters, islands and backdrops
 - `tools/`: scripts that render the images again from the drawings in `index.html`
 
-To rebuild images: `python3 tools/build.py sprites`, or `python3 tools/build.py sprites octo moon` for a few, or `python3 tools/build.py bg` for the scenery.
+To rebuild images: `python3 tools/build.py sprites`, or `python3 tools/build.py sprites octo moon` for a few, or `python3 tools/build.py bg` for the scenery, or `python3 tools/build.py icon` for the home screen icon.
