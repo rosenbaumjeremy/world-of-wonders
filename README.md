@@ -12,6 +12,10 @@ The fifth tab is a map to drag and zoom. It has 197 countries, 41 territories, a
 
 Leaders, populations and US governors are as of December 2026. To change them, edit the files in `tools/atlas/` and run the build again.
 
+## Famous people
+
+The sixth tab has 30 short biographies, each with a childhood story, a life in dates, a surprising fact, a question to think about and a quiz. "Who am I?" is a guessing game. The pictures show an object from each life, not the person's face.
+
 ## Run it
 
 Open `index.html` in a browser. There is nothing to install or build. Progress is saved in that browser only.
@@ -21,6 +25,8 @@ Open `index.html` in a browser. There is nothing to install or build. Progress i
 - `index.html`: the whole app (text, games, styles and code)
 - `img/`: rendered characters, islands and backdrops
 - `atlas.js`, `atlas-data.js`: the world map and its facts
+- `people.js`, `people-data.js`: the famous people and their stories
+- `tools/people/`: draws their pictures (`python3 tools/people/build.py`)
 - `tools/atlas/`: the texts and scripts behind the map
 - `tools/`: scripts that render the images again from the drawings in `index.html`
 

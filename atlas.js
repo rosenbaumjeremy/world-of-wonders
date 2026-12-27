@@ -96,7 +96,7 @@ function hit(px,py,strict){const X=(px-v.x)/v.s,Y=(py-v.y)/v.s,m=st.mode;probe.s
  const inside=L=>L.find(o=>X>=o.B[0]&&X<=o.B[2]&&Y>=o.B[1]&&Y<=o.B[3]&&probe.isPointInPath(o.P,X*K,Y*K));
  const near=(L,r)=>{let best=null,d=r;for(const o of L)if(tiny(o)){const q=Math.hypot(o.l[0]*v.s+v.x-px,o.l[1]*v.s+v.y-py);if(q<d){d=q;best=o}}return best};
  const lands=[...D.c,...D.t];let r=null;
- if(m==='c')r=near(D.c,11)||inside(lands)||near(lands,20);
+ if(m==='c')r=(!strict&&near(D.c,11))||inside(lands)||near(lands,20);
  else if(m==='s')r=near(D.s,12)||inside(D.s);
  else if(m==='R'){let d=1e9;for(const w of [8,20]){probe.lineWidth=w*K/v.s;probe.lineCap='round';for(const o of set('R'))if(vis(o.B)&&probe.isPointInStroke(o.P,X*K,Y*K)){const a=(o.b[2]-o.b[0])*(o.b[3]-o.b[1]);if(a<d){d=a;r=o}}if(r)break}}
  else{const L=set(m).slice().sort((a,b)=>a.A-b.A);r=near(L,m==='L'?18:0)||inside(L);if(!r&&m==='L'){let d=22;for(const o of L){const q=Math.hypot(o.l[0]*v.s+v.x-px,o.l[1]*v.s+v.y-py);if(q<d){d=q;r=o}}}}
@@ -201,5 +201,5 @@ const size=()=>{const r=cv.getBoundingClientRect();if(!r.width)return false;cons
 const ro=new ResizeObserver(()=>size());ro.observe(cv);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paint);
 chips();passport();
-return {open(){size();paint()},reset(){st.seen={};game=null;chips();passport()},view:()=>({...v,cw,ch}),all,hit,render};
+return {open(){size();paint()},go(id){if(!cw)size();if(all[id])show(all[id])},reset(){st.seen={};game=null;chips();passport()},view:()=>({...v,cw,ch}),all,hit,render};
 };
